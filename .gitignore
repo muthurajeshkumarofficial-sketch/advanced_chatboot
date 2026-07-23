@@ -1,0 +1,17 @@
+.env/
+env/
+
+.venv/
+venv/
+
+.__pycache__/
+__pycache__/
+
+
+.vscode
+.vscode/
+
+
+.kiro
+.kiro/
+
