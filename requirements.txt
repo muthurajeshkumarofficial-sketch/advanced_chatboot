@@ -1,21 +1,29 @@
+pydantic
 fastapi
 uvicorn
-pydantic
-python-dotenv
+httpx
 
 langchain
-langchain-core
-langchain-google-genai
 langgraph
 langgraph-checkpoint
 langgraph-checkpoint-mongodb
-langgraph-store-mongodb
+langchain_core
+langchain-google-genai
+
+google 
+google-genai
+
+python-dotenv
 
 tavily-python
+
 markitdown[all]
 
 pymongo
+motor
+
 requests
+
 python-multipart
 
 

@@ -11,7 +11,7 @@ import os
 import tempfile
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException, Request, status, UploadFile, File, Form
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware  # Add this import
 from pydantic import BaseModel, Field
 from typing import Optional
@@ -132,11 +132,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-@app.get("/")
-async def render_ui():
-    """Render the frontend UI from ui.html."""
-    ui_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "ui.html")
-    return FileResponse(ui_path, media_type="text/html")
 
 @app.post("/chat", response_model=ChatResponse)
 async def chat(request: ChatRequest):
@@ -245,6 +240,16 @@ async def global_exception_handler(request: Request, exc: Exception):
             "message": "An unexpected error occurred. Please try again later."
         }
     )
+
+
+@app.get("/")
+async def root():
+    """Root endpoint - health check."""
+    return {
+        "status": "ok",
+        "service": "ReAct Chatbot API",
+        "version": "1.0.0"
+    }
 
 
 @app.get("/health")
